@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, Header, HTTPException, status
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
@@ -79,7 +79,7 @@ def register(req: RegisterRequest, db: Session = Depends(get_db)):
 
 
 @router.get("/me", response_model=UserInfoResponse)
-def get_me(authorization: str = Depends(lambda: None), db: Session = Depends(get_db)):
+def get_me(authorization: str = Header(None), db: Session = Depends(get_db)):
     if not authorization:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Missing authorization header")
     token = authorization.replace("Bearer ", "")

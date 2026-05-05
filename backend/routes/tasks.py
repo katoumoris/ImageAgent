@@ -1,7 +1,7 @@
 import uuid
 from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form, status
+from fastapi import APIRouter, Depends, Header, HTTPException, UploadFile, File, Form, status
 from sqlalchemy.orm import Session
 
 from ..models.database import get_db
@@ -40,7 +40,7 @@ def get_user_from_token(authorization: str = "", db: Session = Depends(get_db)):
 @router.post("/upload")
 async def upload_file(
     file: UploadFile = File(...),
-    authorization: str = Depends(lambda: None),
+    authorization: str = Header(None),
     db: Session = Depends(get_db),
 ):
     user, payload = get_user_from_token(authorization, db)
@@ -72,6 +72,7 @@ async def upload_file(
         "file_id": file_id,
         "file_name": file.filename,
         "file_type": file_type,
+
         "request_type": request_type.value,
         "status": task.status.value,
     }
@@ -82,7 +83,7 @@ async def recognize_task(
     task_id: str = Form(...),
     content: str = Form(default="Please recognize and extract content from this document"),
     project_type: str = Form(default=ProjectType.DSL.value),
-    authorization: str = Depends(lambda: None),
+    authorization: str = Header(None),
     db: Session = Depends(get_db),
 ):
     user, payload = get_user_from_token(authorization, db)
@@ -137,7 +138,7 @@ async def chat_with_task(
     task_id: str = Form(...),
     content: str = Form(...),
     project_type: str = Form(default=ProjectType.DSL.value),
-    authorization: str = Depends(lambda: None),
+    authorization: str = Header(None),
     db: Session = Depends(get_db),
 ):
     user, payload = get_user_from_token(authorization, db)
@@ -188,7 +189,7 @@ async def chat_with_task(
 async def reply_requery(
     task_id: str,
     answer: str = Form(...),
-    authorization: str = Depends(lambda: None),
+    authorization: str = Header(None),
     db: Session = Depends(get_db),
 ):
     user, payload = get_user_from_token(authorization, db)
@@ -239,7 +240,7 @@ async def reply_requery(
 async def update_structure(
     task_id: str,
     structure: dict,
-    authorization: str = Depends(lambda: None),
+    authorization: str = Header(None),
     db: Session = Depends(get_db),
 ):
     user, payload = get_user_from_token(authorization, db)
@@ -257,7 +258,7 @@ async def update_structure(
 @router.get("/{task_id}")
 async def get_task(
     task_id: str,
-    authorization: str = Depends(lambda: None),
+    authorization: str = Header(None),
     db: Session = Depends(get_db),
 ):
     user, payload = get_user_from_token(authorization, db)
@@ -283,7 +284,7 @@ async def get_task(
 
 @router.get("/")
 async def list_tasks(
-    authorization: str = Depends(lambda: None),
+    authorization: str = Header(None),
     db: Session = Depends(get_db),
 ):
     user, payload = get_user_from_token(authorization, db)
@@ -306,7 +307,7 @@ async def list_tasks(
 @router.delete("/{task_id}")
 async def delete_task(
     task_id: str,
-    authorization: str = Depends(lambda: None),
+    authorization: str = Header(None),
     db: Session = Depends(get_db),
 ):
     user, payload = get_user_from_token(authorization, db)
@@ -322,7 +323,7 @@ async def delete_task(
 async def export_task(
     task_id: str,
     format: str = Form(...),
-    authorization: str = Depends(lambda: None),
+    authorization: str = Header(None),
     db: Session = Depends(get_db),
 ):
     user, payload = get_user_from_token(authorization, db)
