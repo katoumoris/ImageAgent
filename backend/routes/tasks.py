@@ -72,7 +72,7 @@ async def upload_file(
         "file_id": file_id,
         "file_name": file.filename,
         "file_type": file_type,
-
+        "original_file_path": file_path,
         "request_type": request_type.value,
         "status": task.status.value,
     }

@@ -114,14 +114,16 @@ export default function WorkspacePage() {
 
     try {
       const result = await api.uploadFile(file);
+      const isPdf = result.file_type === 'pdf' || result.file_name?.endsWith('.pdf');
       const newTask: TaskInfo = {
         task_id: result.task_id,
         title: result.file_name,
         status: 'pending',
-        request_type: 'local_image',
+        request_type: isPdf ? 'local_text' : 'local_image',
         progress: 0,
         file_name: result.file_name,
         file_type: result.file_type,
+        original_file_path: result.original_file_path,
       };
       addTask(newTask);
       setActiveTask(result.task_id);

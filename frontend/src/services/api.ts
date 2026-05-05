@@ -49,7 +49,7 @@ export const api = {
     return request('/auth/me');
   },
 
-  uploadFile: async (file: File): Promise<{ task_id: string; file_id: string; file_name: string; file_type: string }> => {
+  uploadFile: async (file: File): Promise<{ task_id: string; file_id: string; file_name: string; file_type: string; original_file_path: string }> => {
     const formData = new FormData();
     formData.append('file', file);
     const token = localStorage.getItem('token');
