@@ -277,6 +277,9 @@ async def get_task(
         "requery_question": task.requery_question,
         "thinking_log": task.thinking_log,
         "progress": float(task.progress or 0),
+        "file_name": task.original_file_name,
+        "file_type": "image" if task.request_type.value == "local_image" else "document",
+        "original_file_path": task.original_file_path,
         "created_at": task.created_at.isoformat() if task.created_at else None,
         "updated_at": task.updated_at.isoformat() if task.updated_at else None,
     }
@@ -298,6 +301,9 @@ async def list_tasks(
             "status": t.status.value,
             "request_type": t.request_type.value,
             "progress": float(t.progress or 0),
+            "file_name": t.original_file_name,
+            "file_type": "image" if t.request_type.value == "local_image" else "document",
+            "original_file_path": t.original_file_path,
             "created_at": t.created_at.isoformat() if t.created_at else None,
         }
         for t in tasks

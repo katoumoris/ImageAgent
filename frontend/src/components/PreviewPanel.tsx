@@ -73,7 +73,8 @@ export default function PreviewPanel() {
   }
 
   if (activeTask.original_file_path) {
-    const fileUrl = `/uploads/${activeTask.original_file_path.split('/').pop() || activeTask.original_file_path.split('\\').pop()}`;
+    const fileName = activeTask.original_file_path.replace(/\\/g, '/').split('/').pop() || activeTask.original_file_path;
+    const fileUrl = `/uploads/${fileName}`;
     const isPdf = activeTask.file_type === 'pdf' || activeTask.file_name?.endsWith('.pdf');
 
     if (isPdf) {
